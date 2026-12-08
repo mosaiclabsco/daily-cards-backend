@@ -1,0 +1,96 @@
+openapi: 3.1.0
+info:
+  title: Daily Cards offline bundle
+  version: 1.0.0
+servers:
+  - url: https://example.supabase.co
+paths:
+  /rest/v1/rpc/get_offline_bundle:
+    post:
+      operationId: getOfflineBundle
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: header
+          name: Content-Profile
+          required: true
+          schema: { type: string, const: dailycards }
+        - in: header
+          name: apikey
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [p_area]
+              properties:
+                p_area: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Server-authorized content and bounded offline validity. Future cards are prefetched, not exposed in Explore before their date.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user_id, area_id, primary_area_id, timezone, locale, country, today, generated_at, valid_until, premium_until, cards, favorites]
+                properties:
+                  user_id: { type: string, format: uuid }
+                  area_id: { type: string, format: uuid }
+                  primary_area_id: { type: string, format: uuid }
+                  timezone: { type: string }
+                  locale: { type: string }
+                  country: { type: string }
+                  today: { type: string, format: date }
+                  generated_at: { type: string, format: date-time }
+                  valid_until: { type: string, format: date-time }
+                  premium_until: { type: [string, 'null'], format: date-time }
+                  cards:
+                    type: array
+                    items: { $ref: '#/components/schemas/Card' }
+                  favorites:
+                    type: array
+                    items:
+                      allOf:
+                        - { $ref: '#/components/schemas/Card' }
+                        - type: object
+                          required: [saved_at]
+                          properties:
+                            saved_at: { type: string, format: date-time }
+        '401': { description: Missing or expired identity }
+        '403': { description: Profession not followed or inaccessible after downgrade }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    Card:
+      type: object
+      required: [card_id, area_id, version, day, type, layer, widget_text, body, locked, question, source_url, source_label, fact_date, community_updated, my_rating, favorited]
+      properties:
+        card_id: { type: string, format: uuid }
+        area_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        day: { type: [string, 'null'], format: date }
+        type: { enum: [term, tip, question, trend] }
+        widget_text: { type: string }
+        body: { type: [string, 'null'] }
+        locked: { type: boolean }
+        source_url: { type: string, format: uri }
+        source_label: { type: string }
+        layer: { enum: [technical, career] }
+        question:
+          type: [object, 'null']
+          required: [options, answer]
+          properties:
+            options:
+              type: array
+              minItems: 2
+              items: { type: string }
+            answer: { type: integer, minimum: 0 }
+        fact_date: { type: [string, 'null'], format: date }
+        community_updated: { type: boolean }
+        my_rating: { type: [integer, 'null'], minimum: 1, maximum: 5 }
+        favorited: { type: boolean }

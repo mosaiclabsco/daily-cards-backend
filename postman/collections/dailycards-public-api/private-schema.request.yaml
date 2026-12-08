@@ -1,0 +1,21 @@
+{
+  "$kind": "http-request",
+  "name": "private-schema",
+  "order": 8000,
+  "method": "GET",
+  "url": "{{baseUrl}}/rest/v1/schema_migrations?select=filename",
+  "headers": {
+    "Accept-Profile": "dailycards_private",
+    "Content-Profile": "dailycards_private"
+  },
+  "queryParams": {
+    "select": "filename"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('private schema is not exposed',()=>{pm.response.to.have.status(406);pm.expect(pm.response.json().code).to.equal('PGRST106');});"
+    }
+  ]
+}

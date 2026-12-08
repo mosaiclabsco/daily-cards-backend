@@ -1,0 +1,10 @@
+version: 1
+name: Daily Cards Auth contract fixture
+slug: supabase-auth
+protocol: http
+port: 4079
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true

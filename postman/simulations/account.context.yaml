@@ -1,0 +1,37 @@
+purpose:
+  stands_in_for: Supabase Auth e resposta da rota de exclusão do backend, com dados sintéticos.
+  unblocks: Verificar ações de conta pelo SDK real sem criar usuários nem enviar e-mails.
+assumptions:
+  - id: sdk-caller-http-contract
+    status: supported
+    claim: Nas situações simuladas, o SDK envia desafio e verificador PKCE, trata credenciais inválidas e limite de tentativas, estabelece sessão na recuperação e limpa a sessão local ao sair.
+    reason: As ações do app rodaram pelo SDK instalado, contra respostas HTTP modeladas com base no SDK e na documentação oficial. Não comprova configuração do projeto real ou autenticação Google/Apple.
+    verification: 2026-12-03, teste account-http.test.mjs passou no Postman local; log confirmou signup, resend, recover, token password/PKCE, user PUT e logout, com respostas 200/204/400/429.
+    source: mobile/tests/account-http.test.mjs; mobile/src/lib/account-actions.ts; https://supabase.com/docs/reference/javascript/auth-signup; https://supabase.com/docs/reference/javascript/auth-resetpasswordforemail; node_modules/@supabase/auth-js/src/GoTrueClient.ts e src/lib/fetch.ts.
+    updated_at: "2026-12-03"
+  - id: delete-caller-acknowledgment
+    status: supported
+    claim: Nas situações testadas, o cliente envia somente o bearer atual e espera HTTP 204 antes de sair localmente; falha de exclusão não confirma sucesso.
+    reason: Teste de chamada direta inspeciona headers, ausência de user_id/corpo e comportamento em falha; simulação confirma o caminho HTTP pelo SDK. O stand-in não implementa nem comprova exclusão ou autorização do servidor.
+    verification: account.test.mjs e account-http.test.mjs passaram. Nenhuma conta real foi excluída.
+    source: backend/src/app/api/account/delete/route.ts; mobile/src/lib/account-deletion.ts; mobile/tests/account.test.mjs; mobile/tests/account-http.test.mjs.
+    updated_at: "2026-12-03"
+  - id: remote-auth-and-email-delivery
+    status: unknown
+    claim: Confirmação, recuperação, OAuth e exclusão funcionam de ponta a ponta no Professional Daily Cards.
+    reason: Checagem pública real confirmou Auth ativo com e-mail e confirmação obrigatória; Google e Apple desligados. Usuário informou adicionar URLs de retorno, sem inspeção independente do painel. SMTP, sessões reais e exclusão não foram verificados. Data API dailycards exposta em 2026-12-04, sem cards publicados.
+    verification: GET auth/v1/settings 200; GET rest/v1/areas com Accept-Profile dailycards retornou 200 com 19 profissões em 2026-12-04. Nenhum cadastro real realizado.
+    source: mobile/.env.example; TASKS.md; https://supabase.com/docs/guides/auth/native-mobile-deep-linking.
+    updated_at: "2026-12-04"
+  - id: offline-cache-sdk-failures
+    status: supported
+    claim: No contrato simulado, 503 permite ler cache próprio válido e 403 invalida a cópia; sessão vencida com refresh temporariamente indisponível não impede recuperação do conteúdo já baixado.
+    reason: SDK real e sincronizador do app executados contra o handler HTTP; dados, tokens e falhas são sintéticos. Não comprova RLS do provedor nem execução do worker nativo.
+    verification: offline-http.test.mjs passou em 2026-12-04, incluindo saída local após refresh 503; testes puros cobrem janela, validade, troca de conta, disco e revogação.
+    source: mobile/tests/offline-http.test.mjs; mobile/tests/offline-cache.test.mjs; backend/supabase/tests/offline-bundle.test.ts; postman/specs/offline-bundle.openapi.yaml.
+    updated_at: "2026-12-04"
+fingerprints:
+  - id: local-sdk-check
+    date: "2026-12-03"
+    commit: null
+    cli: Postman 1.74.0; Supabase JS 2.119.1

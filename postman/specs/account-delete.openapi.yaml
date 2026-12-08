@@ -1,0 +1,28 @@
+openapi: 3.0.3
+info:
+  title: Daily Cards account deletion
+  version: 1.1.0
+paths:
+  /api/account/delete:
+    post:
+      operationId: deleteDailyCardsAccount
+      description: >-
+        Removes the authenticated user's Daily Cards membership, preferences,
+        favorites, ratings, reports and app-specific personal data. Preserves
+        auth.users and other applications. Identity comes only from the verified
+        bearer, never from a request body. Repetition after deletion is harmless.
+        Does not cancel a subscription at the store or delete the shared identity.
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Daily Cards account data removed; shared identity preserved.
+        '401':
+          description: Missing, invalid or expired bearer token; no deletion.
+        '500':
+          description: Database operation failed; no success confirmation.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

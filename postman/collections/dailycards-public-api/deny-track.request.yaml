@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "deny-track",
+  "order": 7000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/get_track",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{\"p_area\": \"{{areaId}}\", \"p_from\": \"2026-12-04\", \"p_to\": \"2026-12-04\"}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('anonymous track access denied',()=>{pm.expect([401,403]).to.include(pm.response.code);});"
+    }
+  ]
+}

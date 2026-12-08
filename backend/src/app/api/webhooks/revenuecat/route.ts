@@ -4,7 +4,12 @@ import { createAdminClient } from "@/lib/supabase/server";
 
 // Configure no RevenueCat o header Authorization = "Bearer <REVENUECAT_WEBHOOK_SECRET>".
 export async function POST(request: Request) {
-  if (!validCronAuthorization(request.headers.get("authorization"), process.env.REVENUECAT_WEBHOOK_SECRET))
+  if (
+    !validCronAuthorization(
+      request.headers.get("authorization"),
+      process.env.REVENUECAT_WEBHOOK_SECRET,
+    )
+  )
     return new Response("unauthorized", { status: 401 });
 
   const body = await request.json().catch(() => null);
@@ -24,8 +29,13 @@ export async function POST(request: Request) {
 
   try {
     for (const userId of event.userIds) {
-      const { data: user } = await admin.auth.admin.getUserById(userId);
-      if (!user?.user) continue;
+      const { data: profile, error: profileError } = await admin
+        .from("profiles")
+        .select("id")
+        .eq("id", userId)
+        .maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile) continue;
       const row = subscriptionRow(userId, await fetchSubscriber(userId));
       const { error: upsertError } = await admin
         .from("subscriptions")

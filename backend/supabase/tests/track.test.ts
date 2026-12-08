@@ -143,6 +143,11 @@ describe("premium", () => {
   it("depois do downgrade só a profissão principal continua acessível", async () => {
     const other = await seedArea(db, "produto");
     await follow(PREMIUM, area);
+    // O banco em memória pode executar os dois follows no mesmo milissegundo.
+    await db.query(
+      "update dailycards.user_areas set created_at = now() - interval '1 second' where user_id = $1 and area_id = $2",
+      [PREMIUM, area],
+    );
     await follow(PREMIUM, other);
     await db.query("update dailycards.subscriptions set expires_at = now() - interval '1 minute'");
     const t = await today();

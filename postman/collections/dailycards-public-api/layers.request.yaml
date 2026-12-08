@@ -1,0 +1,22 @@
+{
+  "$kind": "http-request",
+  "name": "layers",
+  "order": 2000,
+  "method": "GET",
+  "url": "{{baseUrl}}/rest/v1/area_countries?select=layer&country=eq.BR",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards"
+  },
+  "queryParams": {
+    "select": "layer",
+    "country": "eq.BR"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('13 full and 6 career in BR',()=>{pm.response.to.have.status(200);const rows=pm.response.json();pm.expect(rows.filter(r=>r.layer==='full')).to.have.lengthOf(13);pm.expect(rows.filter(r=>r.layer==='career')).to.have.lengthOf(6);});"
+    }
+  ]
+}

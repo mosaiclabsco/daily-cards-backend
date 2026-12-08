@@ -1,0 +1,62 @@
+import groovy.json.JsonSlurper
+import groovy.xml.MarkupBuilder
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.OutputDirectory
+import org.gradle.api.tasks.TaskAction
+
+buildscript {
+  repositories { mavenCentral() }
+  dependencies { classpath("org.jetbrains.kotlin.plugin.compose:org.jetbrains.kotlin.plugin.compose.gradle.plugin:${kotlinVersion}") }
+}
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+group = 'co.mosaiclabs.dailycards.widget'
+version = '1.0.0'
+
+android {
+  namespace 'co.mosaiclabs.dailycards.widget'
+  buildFeatures { compose true }
+  compileOptions { coreLibraryDesugaringEnabled true }
+}
+
+abstract class GenerateDailyCardsWidgetStrings extends DefaultTask {
+  @InputFile abstract RegularFileProperty getTranslations()
+  @OutputDirectory abstract DirectoryProperty getResources()
+
+  @TaskAction
+  void generate() {
+    def copy = new JsonSlurper().parse(translations.get().asFile)
+    def entries = new LinkedHashMap(copy.nativeWidget)
+    copy.card.types.each { key, value -> entries["type_${key}"] = value }
+    def buffer = new StringWriter()
+    def xml = new MarkupBuilder(buffer)
+    xml.resources {
+      entries.each { key, value ->
+        string(name: "dailycards_widget_${key}", formatted: 'false', value.toString().replace("'", "\\'").replace('"', '\\"'))
+      }
+    }
+    def output = resources.file('values/dailycards_widget_strings.xml').get().asFile
+    output.parentFile.mkdirs()
+    output.setText(buffer.toString(), 'UTF-8')
+  }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+  def generateStrings = tasks.register("generate${variant.name.capitalize()}DailyCardsWidgetStrings", GenerateDailyCardsWidgetStrings) {
+    translations.set(layout.projectDirectory.file('../../../src/locales/pt-BR.json'))
+    resources.set(layout.buildDirectory.dir("generated/res/dailycards/${variant.name}"))
+  }
+  variant.sources.res.addGeneratedSourceDirectory(generateStrings, { it.resources })
+}
+
+dependencies {
+  coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+  implementation 'androidx.glance:glance-appwidget:1.2.0'
+  implementation 'androidx.glance:glance-material3:1.2.0'
+  testImplementation 'junit:junit:4.13.2'
+  testImplementation 'org.json:json:20240303'
+}

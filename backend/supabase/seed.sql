@@ -1,31 +1,5 @@
--- Seed de desenvolvimento: 16 profissões do MVP (camadas no Brasil), fontes de trend iniciais
--- e alguns cards de exemplo em Desenvolvimento de software.
-
-insert into dailycards.areas (slug, group_key, name_key, sort) values
-  ('software', 'technology', 'area.software', 10),
-  ('ia-aplicada', 'technology', 'area.applied_ai', 20),
-  ('marketing-digital', 'business', 'area.digital_marketing', 30),
-  ('social-media', 'business', 'area.social_media', 40),
-  ('produto', 'business', 'area.product', 50),
-  ('rh', 'business', 'area.hr', 60),
-  ('corretor-imoveis', 'business', 'area.real_estate', 70),
-  ('design-ux-ui', 'design', 'area.ux_ui', 80),
-  ('professores', 'education', 'area.teachers', 90),
-  ('odontologia', 'health', 'area.dentistry', 100),
-  ('direito', 'law', 'area.law', 110),
-  ('arquitetura', 'architecture_engineering', 'area.architecture', 120),
-  ('engenharia-civil', 'architecture_engineering', 'area.civil_engineering', 130),
-  ('nutricao', 'health', 'area.nutrition', 140),
-  ('fisioterapia', 'health', 'area.physiotherapy', 150),
-  ('educacao-fisica', 'health', 'area.physical_education', 160)
-on conflict (slug) do nothing;
-
-insert into dailycards.area_countries (area_id, country, layer)
-select a.id, 'BR', case when a.slug in (
-  'direito', 'arquitetura', 'engenharia-civil', 'nutricao', 'fisioterapia', 'educacao-fisica'
-) then 'career' else 'full' end
-from dailycards.areas a
-on conflict do nothing;
+-- Seed de desenvolvimento: fontes iniciais e cards de exemplo.
+-- O catálogo de 19 profissões é instalado pelas migrações.
 
 -- Fontes primárias de trend (conferir e completar no admin antes de ligar o cron).
 insert into dailycards.trend_sources (area_id, country, url, label, reason)

@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "sample",
+  "order": 4000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/get_sample",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{\"p_area_slug\": \"software\", \"p_locale\": \"pt-BR\", \"p_country\": \"BR\"}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('public sample is empty until content is reviewed and published',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json()).to.equal(null);});"
+    }
+  ]
+}

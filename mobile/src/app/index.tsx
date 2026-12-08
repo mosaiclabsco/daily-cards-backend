@@ -1,98 +1,108 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { LiveScreen } from "@/components/live-screen";
+import { useLive } from "@/lib/live";
+import { useTranslation } from "react-i18next";
+import { router } from "expo-router";
+import { Pressable, StyleSheet, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { AreaHeader, NoSamples } from "@/components/area-header";
+import { Copy, Page, palette, ui } from "@/components/daily-ui";
+import { KnowledgeCard } from "@/components/knowledge-card";
+import { Onboarding } from "@/components/onboarding";
+import { cardDate, previewCards, usePreview } from "@/lib/preview";
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+function PreviewTodayScreen() {
+  const { t, i18n } = useTranslation();
+  const { area, read } = usePreview();
+  if (!area) return <Onboarding />;
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <Page>
+      <AreaHeader />
+      <View style={ui.section}>
+        <Copy style={ui.eyebrow}>
+          {cardDate(0).toLocaleDateString(i18n.language, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          })}
+        </Copy>
+        <Copy accessibilityRole="header" style={ui.title}>
+          {t("today.title")}
+        </Copy>
+        <Copy style={ui.subtitle}>{t("today.subtitle")}</Copy>
+      </View>
+      {area === "software" ? (
+        <>
+          <View style={ui.row}>
+            <Copy style={ui.eyebrow}>{t("today.cardLabel")}</Copy>
+            <Copy style={styles.edition}>{t("today.sample")}</Copy>
+          </View>
+          <KnowledgeCard card={previewCards[0]} />
+          <View style={styles.progress}>
+            <View style={ui.row}>
+              <Copy style={{ fontWeight: "600" }}>{t("today.progress")}</Copy>
+              <Copy style={ui.link}>
+                {t("today.count", {
+                  count: read.length,
+                  total: previewCards.length,
+                })}
+              </Copy>
+            </View>
+            <View style={styles.track}>
+              <View
+                style={[
+                  styles.fill,
+                  { width: `${(read.length / previewCards.length) * 100}%` },
+                ]}
+              />
+            </View>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.navigate("/explore")}
+            style={styles.history}
+          >
+            <View style={{ flex: 1, gap: 4 }}>
+              <Copy style={{ fontWeight: "600" }}>
+                {t("today.historyTitle")}
+              </Copy>
+              <Copy style={{ color: palette.muted, fontSize: 13 }}>
+                {t("today.historyBody")}
+              </Copy>
+            </View>
+            <Copy style={{ color: palette.green, fontSize: 26 }}>↗</Copy>
+          </Pressable>
+        </>
+      ) : (
+        <NoSamples />
+      )}
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+  edition: { fontSize: 12, color: palette.muted },
+  progress: { paddingTop: 10, gap: 12 },
+  track: {
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: palette.line,
+    overflow: "hidden",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  fill: { height: 5, backgroundColor: palette.green, borderRadius: 3 },
+  progressHint: { fontSize: 12, lineHeight: 18, color: palette.muted },
+  history: {
+    borderWidth: 1,
+    borderColor: palette.line,
+    padding: 20,
+    borderRadius: 20,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
   },
 });
+
+export default function TodayScreen() {
+  const live = useLive();
+  return live?.active ? <LiveScreen screen="today" /> : <PreviewTodayScreen />;
+}

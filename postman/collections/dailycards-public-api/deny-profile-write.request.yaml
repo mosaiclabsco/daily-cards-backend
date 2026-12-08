@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "deny-profile-write",
+  "order": 5000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/save_profile",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{\"p_relationship\": \"works\", \"p_locale\": \"pt-BR\", \"p_country\": \"BR\", \"p_timezone\": \"America/Sao_Paulo\"}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('anonymous profile mutation denied',()=>{pm.expect([401,403]).to.include(pm.response.code);pm.expect(pm.response.json().code).to.equal('42501');});"
+    }
+  ]
+}

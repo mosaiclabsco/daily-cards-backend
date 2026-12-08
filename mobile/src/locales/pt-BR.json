@@ -15,7 +15,7 @@
   "card": {
     "types": {
       "term": "Termo",
-      "tip": "Dica",
+      "tip": "Na prática",
       "question": "Pergunta",
       "trend": "Trend"
     },
@@ -44,7 +44,7 @@
   },
   "area": {
     "desenvolvimentoSoftware": "Desenvolvimento de software",
-    "iaAplicada": "IA aplicada",
+    "iaAplicada": "Inteligência Artificial",
     "marketingDigital": "Marketing digital",
     "socialMediaCriadores": "Social media e criadores de conteúdo",
     "produto": "Produto (PM)",
@@ -58,6 +58,446 @@
     "engenhariaCivil": "Engenharia civil",
     "nutricao": "Nutrição",
     "fisioterapia": "Fisioterapia",
-    "educacaoFisica": "Educação física"
+    "educacaoFisica": "Educação física",
+    "software": "Desenvolvimento de software",
+    "applied_ai": "Inteligência Artificial",
+    "digital_marketing": "Marketing digital",
+    "social_media": "Social media e criadores de conteúdo",
+    "product": "Produto (PM)",
+    "hr": "RH",
+    "real_estate": "Corretor de imóveis",
+    "ux_ui": "Design (UX/UI)",
+    "teachers": "Professores",
+    "dentistry": "Odontologia",
+    "law": "Direito",
+    "architecture": "Arquitetura",
+    "civil_engineering": "Engenharia civil",
+    "nutrition": "Nutrição",
+    "physiotherapy": "Fisioterapia",
+    "physical_education": "Educação física",
+    "infrastructure": "Infraestrutura e redes",
+    "cloud_devops": "Cloud e DevOps",
+    "cybersecurity": "Cibersegurança"
+  },
+  "groups": {
+    "technology": "Tecnologia",
+    "business": "Negócios",
+    "design": "Design",
+    "education": "Educação",
+    "health": "Saúde",
+    "law": "Direito",
+    "architecture_engineering": "Arquitetura e engenharia"
+  },
+  "navigation": {
+    "today": "Hoje",
+    "history": "Explorar",
+    "favorites": "Salvos",
+    "profile": "Perfil"
+  },
+  "preview": {
+    "storageError": "Não foi possível recuperar ou salvar suas escolhas. Você pode continuar nesta sessão.",
+    "loading": "Preparando seus cards…",
+    "noSamplesTitle": "Sem cards por aqui.",
+    "noSamplesBody": "Ainda não há cards nesta profissão.",
+    "trySoftware": "Ver cards de tecnologia →"
+  },
+  "welcome": {
+    "eyebrow": "Um pouco, todos os dias",
+    "title": "Conhecimento que\ncabe na sua rotina.",
+    "subtitle": "Uma pausa curta. Uma ideia nova. Um card por dia para expandir seu repertório profissional.",
+    "promise": "Menos de um minuto, mais repertório.",
+    "promiseDetail": "Termos, dicas, perguntas e novidades com fonte.",
+    "professionHint": "O começo de uma trilha com a sua cara.",
+    "search": "Buscar profissão",
+    "noResults": "Nenhuma profissão encontrada. Tente outro nome.",
+    "start": "Começar minha trilha →",
+    "sampleHint": "Prévia sem cadastro. A amostra de cards está disponível em Desenvolvimento de software.",
+    "allAreas": "Ver todas as profissões →",
+    "fewerAreas": "Mostrar menos ↑"
+  },
+  "today": {
+    "title": "Uma ideia para hoje.",
+    "subtitle": "Seu minuto de descoberta começa aqui.",
+    "cardLabel": "Seu card do dia",
+    "sample": "",
+    "progress": "Seu repertório, crescendo.",
+    "count": "{{count}} de {{total}}",
+    "historyTitle": "Mais uma descoberta?",
+    "historyBody": "Os últimos cards estão no seu histórico."
+  },
+  "reading": {
+    "duration": "Leitura · 1 min",
+    "save": "Salvar nos favoritos",
+    "unsave": "Remover dos favoritos",
+    "markRead": "Marcar como lido",
+    "completed": "Lido ✓",
+    "openSource": "Abrir fonte: {{source}}",
+    "sourceLink": "Consultar ↗",
+    "sourceError": "Não foi possível abrir a fonte. Tente novamente.",
+    "correct": "Isso mesmo!",
+    "incorrect": "A resposta correta está destacada.",
+    "changeArea": "Trocar",
+    "share": "Compartilhar card",
+    "copy": "Copiar card",
+    "copied": "Copiado ✓",
+    "shareError": "Não foi possível compartilhar o card. Tente novamente.",
+    "shareText": "{{title}}\n\n{{summary}}\n\nFonte: {{source}}\n{{url}}"
+  },
+  "history": {
+    "eyebrow": "Sua trilha",
+    "title": "Ideias para revisitar.",
+    "subtitle": "Revisite o que você já viu.",
+    "selectCard": "Card de {{date}}: {{title}}",
+    "read": "Lido ✓"
+  },
+  "favorites": {
+    "eyebrow": "Sua coleção",
+    "title": "Vale guardar.",
+    "subtitle": "As ideias que você quer ter por perto.",
+    "emptyTitle": "Sua coleção começa com uma ideia.",
+    "emptyBody": "Toque na estrela de um card para salvá-lo aqui e voltar quando quiser.",
+    "explore": "Explorar os cards",
+    "count_one": "{{count}} card salvo",
+    "count_other": "{{count}} cards salvos",
+    "openCard": "Abrir card: {{title}}",
+    "back": "← Salvos",
+    "notFound": "Card não encontrado.",
+    "noFilterResults": "Nenhum salvo deste tipo."
+  },
+  "samples": {
+    "idempotency": {
+      "title": "Idempotência",
+      "summary": "Repetir uma operação pode ter o mesmo efeito que executá-la uma única vez.",
+      "body": "Uma operação idempotente mantém o mesmo efeito após a primeira execução, mesmo quando repetida. Em HTTP, PUT e DELETE têm essa semântica; POST não a garante. A resposta pode variar entre tentativas sem mudar essa propriedade. Uma chave de idempotência permite que um serviço reconheça uma tentativa repetida, como um pagamento reenviado após um timeout."
+    },
+    "http": {
+      "title": "Um recurso acabou de nascer.",
+      "summary": "Qual status HTTP representa uma requisição concluída com criação de recurso?",
+      "options": [
+        "200 OK",
+        "201 Created",
+        "202 Accepted",
+        "204 No Content"
+      ],
+      "body": "201 Created confirma que a requisição terminou e criou um ou mais recursos. O cabeçalho Location pode identificar o principal recurso criado. 200 OK parece plausível porque também indica sucesso, mas não expressa a criação. 202 Accepted confirma apenas a aceitação para processamento: o trabalho pode continuar pendente. 204 No Content indica sucesso sem conteúdo na resposta, sem afirmar que um recurso foi criado."
+    },
+    "explain": {
+      "title": "O plano por trás da consulta.",
+      "summary": "EXPLAIN ANALYZE mostra como o PostgreSQL executou uma consulta de verdade.",
+      "body": "O plano inclui tempos e quantidade real de linhas por etapa, permitindo comparar as estimativas com o que aconteceu. Um Seq Scan, sozinho, não indica um problema: em uma tabela pequena, ele pode ser a opção mais eficiente. ANALYZE executa a instrução, inclusive seus efeitos quando ela altera dados."
+    }
+  },
+  "flow": {
+    "continue": "Continuar →",
+    "back": "← Voltar",
+    "journey": "Sua jornada",
+    "progress": "{{current}} de {{total}}",
+    "progressLabel": "Progresso do onboarding",
+    "group": {
+      "title": "Qual é a sua área?",
+      "subtitle": "30 segundos por dia para ser um profissional melhor na sua área."
+    },
+    "profession": {
+      "title": "E a sua profissão?",
+      "subtitle": "Uma trilha com o repertório do seu dia a dia.",
+      "waitlistPreview": "Lista de espera em breve."
+    },
+    "relationship": {
+      "title": "Qual é a sua relação com essa área?",
+      "subtitle": "Para conhecer você e apresentar melhor a sua experiência.",
+      "worksDetail": "Já faz parte do meu dia a dia profissional.",
+      "studiesDetail": "Estou construindo minha formação na área.",
+      "curiousDetail": "Quero conhecer e ampliar meu repertório."
+    },
+    "layers": {
+      "career": "Carreira & Negócio",
+      "careerDetail": "Carreira, negócios e ferramentas. Conteúdo técnico em breve."
+    },
+    "scopes": {
+      "hr": "Carreira e prática de RH, sem legislação trabalhista.",
+      "real_estate": "Mercado e prática profissional, sem contratos ou orientação jurídica.",
+      "teachers": "Prática de ensino, sem legislação ou regras de carreira pública.",
+      "dentistry": "Conteúdo técnico exige revisão de um profissional da área antes da publicação."
+    },
+    "sample": {
+      "title": "Uma ideia já vale a visita.",
+      "subtitle": "Antes de criar uma conta, um card aberto para você experimentar.",
+      "noSample": "Ainda não há cards nesta profissão."
+    },
+    "account": {
+      "title": "Seu repertório acompanha você.",
+      "subtitle": "Depois da primeira descoberta, é hora de guardar sua trilha.",
+      "valueTitle": "Uma conta. Suas descobertas.",
+      "valueBody": "Profissões, salvos e avaliações sincronizados entre seus aparelhos.",
+      "email": "Continuar com e-mail",
+      "google": "Continuar com Google",
+      "apple": "Continuar com Apple",
+      "soon": "Em breve",
+      "continue": "Continuar →"
+    },
+    "notification": {
+      "title": "Qual é o seu melhor momento?",
+      "subtitle": "Um lembrete diário é opcional. A escolha é sua.",
+      "yes": "Quero escolher um horário",
+      "no": "Por enquanto, sem lembrete",
+      "timeLabel": "Horário do lembrete",
+      "savedTime": "Horário escolhido: {{time}}",
+      "invalidTime": "Informe um horário válido no formato 24 horas: HH:MM.",
+      "skip": "Pular por enquanto",
+      "previewSubtitle": "Preferência local"
+    },
+    "widget": {
+      "title": "Uma ideia, sem abrir o app.",
+      "subtitle": "O widget leva o card do dia para a tela do seu celular. É um recurso premium.",
+      "androidLabel": "Android",
+      "iosLabel": "iPhone",
+      "androidTitle": "Na tela inicial do Android",
+      "iosTitle": "Na tela de bloqueio do iPhone",
+      "androidStep1": "Toque e segure um espaço vazio da tela inicial.",
+      "androidStep2": "Abra Widgets e encontre o Daily Cards.",
+      "androidStep3": "Arraste o widget para a tela inicial.",
+      "iosStep1": "Toque e segure a tela de bloqueio e escolha Personalizar.",
+      "iosStep2": "Toque em Adicionar Widgets e encontre o Daily Cards.",
+      "iosStep3": "Escolha o formato e confirme a personalização.",
+      "previewTime": "08:00",
+      "exampleLabel": "Termo",
+      "exampleText": "Idempotência: repetir uma operação mantém o mesmo efeito após a primeira vez.",
+      "sample": "Ilustração",
+      "webTitle": "Seu card na tela do celular",
+      "webStep1": "Abra o app no seu celular.",
+      "webStep2": "Adicione o widget à tela pelo menu de personalização do aparelho.",
+      "webStep3": "Toque no card para abrir a leitura."
+    },
+    "paywall": {
+      "title": "Seu próximo passo, todo dia.",
+      "subtitle": "O card do dia é grátis. O premium leva seu repertório mais longe."
+    }
+  },
+  "offer": {
+    "message": {
+      "works": "Repertório profissional, direto na tela do seu celular.",
+      "studies": "Sua formação continua em pequenas descobertas diárias.",
+      "curious": "Mais áreas para conhecer. Uma descoberta de cada vez."
+    },
+    "benefits": {
+      "widget": "Widget com o card sem abrir o app",
+      "archive": "Explorar e Salvos sem o limite de 3 dias",
+      "answers": "Explicação das respostas das perguntas",
+      "review": "Revisão, histórico e estatísticas",
+      "professions": "Todas as profissões e temas do widget"
+    },
+    "annual": {
+      "name": "Anual",
+      "price": "R$ 89,90",
+      "period": "por ano",
+      "detail": "Equivale a cerca de R$ 7,50/mês",
+      "billing": "7 dias grátis. Depois, R$ 89,90 por ano, com renovação automática até o cancelamento."
+    },
+    "monthly": {
+      "name": "Mensal",
+      "price": "R$ 14,90",
+      "period": "por mês",
+      "detail": "Assinatura mês a mês",
+      "billing": "7 dias grátis. Depois, R$ 14,90 por mês, com renovação automática até o cancelamento."
+    },
+    "highlight": "Em destaque",
+    "trial": "Ver teste grátis de 7 dias",
+    "continueFree": "Continuar grátis →",
+    "free": "No grátis: card do dia, trend completa, avaliações e sugestões de correção."
+  },
+  "profile": {
+    "eyebrow": "Do seu jeito",
+    "title": "Seu perfil.",
+    "subtitle": "As escolhas que você fez para começar.",
+    "profession": "Profissão",
+    "reminder": "Preferência de lembrete",
+    "reminderTime": "{{time}}",
+    "noReminder": "Sem horário escolhido",
+    "testing": "Testar a experiência",
+    "restart": "Reiniciar onboarding (teste)",
+    "restartBody": "Volte à primeira pergunta."
+  },
+  "intro": {
+    "title": "30 segundos.\nUma ideia nova.",
+    "description": "Conhecimento da sua profissão, um card por dia.",
+    "start": "Vamos começar →"
+  },
+  "catalog": {
+    "types": {
+      "all": "Todos",
+      "term": "Termos",
+      "tip": "Na prática",
+      "question": "Perguntas",
+      "trend": "Novidades"
+    },
+    "searchTerms": "Buscar termo",
+    "answered": "Respondidas",
+    "correct": "Acertos",
+    "incorrect": "Erros",
+    "outcomes": {
+      "unanswered": "Não respondida",
+      "correct": "Acertou",
+      "incorrect": "Errou"
+    },
+    "noSearchResults": "Nenhum termo encontrado.",
+    "noCards": "Ainda não há cards por aqui.",
+    "dateSource": "{{date}} · {{source}}",
+    "back": "← Explorar"
+  },
+  "feedback": {
+    "yourRating": "Sua nota",
+    "rate_one": "Dar nota {{count}} de 5",
+    "rate_other": "Dar nota {{count}} de 5",
+    "editDraft": "Editar rascunho",
+    "category": "O que precisa mudar?",
+    "details": "Detalhes (opcional)",
+    "detailsPlaceholder": "Conte o que você encontrou.",
+    "source": "Referência (opcional)",
+    "sourcePlaceholder": "Link HTTPS ou nome da publicação",
+    "saveDraft": "Salvar rascunho",
+    "saving": "Salvando…",
+    "draftSaved": "Rascunho salvo",
+    "close": "Fechar",
+    "errors": {
+      "categoryRequired": "Escolha uma categoria.",
+      "textTooLong": "O texto pode ter até 2.000 caracteres.",
+      "sourceTooLong": "A referência pode ter até 1.000 caracteres.",
+      "sourceInvalid": "Informe uma referência em texto ou um link HTTPS válido.",
+      "storage": "Não foi possível salvar. Tente novamente."
+    }
+  },
+  "reminders": {
+    "title": "Lembrete diário",
+    "body": "Uma pausa para o card de hoje.",
+    "testBody": "Este é o seu lembrete de teste.",
+    "active": "Todos os dias às {{time}}",
+    "off": "Desligado",
+    "blocked": "Bloqueado nos ajustes do celular",
+    "unsupported": "Disponível no celular",
+    "loading": "Consultando lembrete…",
+    "error": "Não foi possível consultar o lembrete",
+    "configure": "Configurar lembrete",
+    "save": "Salvar lembrete",
+    "saving": "Configurando…",
+    "activateContinue": "Ativar lembrete e continuar",
+    "cancel": "Cancelar",
+    "test": "Testar em 5 segundos",
+    "testQueued": "Teste agendado",
+    "settings": "Abrir ajustes",
+    "errors": {
+      "permission": "Permita as notificações nos ajustes do celular para ativar o lembrete.",
+      "operation": "Não foi possível concluir. Confira o lembrete e tente novamente.",
+      "invalidTime": "Informe um horário entre 00:00 e 23:59.",
+      "unsupported": "O lembrete está disponível no celular."
+    }
+  },
+  "account": {
+    "title": "Conta",
+    "open": "Criar conta ou entrar",
+    "manage": "Gerenciar conta",
+    "connected": "Você está conectado",
+    "continue": "Continuar",
+    "email": "E-mail",
+    "password": "Senha",
+    "confirmPassword": "Confirmar senha",
+    "passwordHint": "Pelo menos 8 caracteres.",
+    "haveAccount": "Já tenho conta · Entrar",
+    "createAccount": "Criar uma conta",
+    "forgot": "Esqueci minha senha",
+    "wait": "Aguarde…",
+    "confirmBody": "Abra o link do e-mail neste aparelho para confirmar sua conta.",
+    "sent": "Se o cadastro estiver pendente, você receberá um e-mail de confirmação.",
+    "recoverySent": "Se houver uma conta com esse e-mail, você receberá o link para redefinir a senha.",
+    "newPassword": "Nova senha",
+    "changePassword": "Alterar senha",
+    "savePassword": "Salvar senha",
+    "passwordSaved": "Senha atualizada.",
+    "signOut": "Sair da conta",
+    "cancel": "Cancelar",
+    "linkFailed": "O link não funcionou",
+    "google": "Continuar com Google",
+    "apple": "Continuar com Apple",
+    "delete": "Excluir conta",
+    "deleteBody": "Sua conta no Daily Cards e os dados vinculados serão excluídos permanentemente. Suas contas nos outros apps serão mantidas.",
+    "deleteConfirm": "Excluir definitivamente",
+    "deleted": "Conta Daily Cards excluída.",
+    "titles": {
+      "login": "Entre na sua conta",
+      "signup": "Crie sua conta",
+      "recover": "Recuperar senha",
+      "confirm": "Confira seu e-mail"
+    },
+    "actions": {
+      "login": "Entrar",
+      "signup": "Criar conta",
+      "recover": "Enviar link",
+      "confirm": "Reenviar confirmação"
+    },
+    "errors": {
+      "unavailable": "Cadastro e login indisponíveis no momento.",
+      "email": "Confira o endereço de e-mail.",
+      "password": "A senha precisa ter pelo menos 8 caracteres.",
+      "credentials": "E-mail ou senha incorretos.",
+      "unconfirmed": "Confirme seu e-mail antes de entrar.",
+      "rateLimit": "Muitas tentativas. Aguarde um pouco e tente novamente.",
+      "network": "Não foi possível conectar. Confira sua internet e tente novamente.",
+      "expired": "O link expirou ou já foi usado. Solicite um novo no aparelho em que começou.",
+      "generic": "Não foi possível concluir. Tente novamente.",
+      "session": "Entre na sua conta para continuar.",
+      "mismatch": "As senhas não são iguais."
+    }
+  },
+  "live": {
+    "loadError": "Não foi possível carregar seus dados.",
+    "retry": "Tentar novamente",
+    "refresh": "Atualizar",
+    "finishProfile": "Sua trilha começa aqui.",
+    "saveProfile": "Salvar perfil",
+    "actionError": "Não foi possível confirmar a alteração. Atualize para conferir o estado atual.",
+    "noToday": "Ainda não há card para hoje.",
+    "older": "Carregar anteriores",
+    "localAnswers": "Suas respostas ficam salvas neste aparelho.",
+    "lockedExplanation": "A explicação faz parte do Premium.",
+    "communityUpdated": "Atualizado com sugestões da comunidade",
+    "sendReport": "Enviar correção",
+    "reportSent": "Correção enviada.",
+    "reportError": "Não foi possível confirmar o envio. O texto continua aqui; confira sua conexão antes de tentar novamente.",
+    "factDate": "Fato de {{date}}",
+    "exitReplay": "Voltar à minha conta",
+    "answerStorageError": "Não foi possível guardar suas respostas neste aparelho.",
+    "questionScore": "{{answered}} de {{total}} respondidas · {{correct}} acertos · {{incorrect}} erros",
+    "oldTrend": "Pode estar desatualizado",
+    "editChoices": "Alterar escolhas"
+  },
+  "offline": {
+    "reading": "Leitura offline",
+    "saveError": "Os cards abriram, mas não foi possível atualizar a cópia offline.",
+    "account": "Conta neste aparelho",
+    "unavailable": "Conecte para baixar ou atualizar seus cards."
+  },
+  "nativeWidget": {
+    "name": "Daily Cards",
+    "description": "Um card por dia da sua profissão.",
+    "signed_out": "Entre no Daily Cards para continuar.",
+    "locked": "O widget faz parte do Premium.",
+    "empty": "Ainda não há card para hoje.",
+    "expired": "Abra o app para atualizar seus cards.",
+    "open": "Abrir no Daily Cards ↗"
+  },
+  "widgetSettings": {
+    "title": "Widget na tela inicial",
+    "installedApp": "Abra a versão instalada do Daily Cards para adicionar o widget.",
+    "active": "Widget adicionado à tela inicial.",
+    "add": "Adicionar widget",
+    "manual": "Toque e segure a tela inicial, abra Widgets e escolha Daily Cards.",
+    "confirm": "Confirme a adição na tela inicial.",
+    "error": "Não foi possível adicionar o widget. Tente pelo menu da tela inicial.",
+    "states": {
+      "signed_out": "Entre na sua conta para configurar o widget.",
+      "locked": "O widget faz parte do Premium.",
+      "expired": "Atualize seus cards para continuar.",
+      "empty": "Seu widget está pronto. O card aparece quando houver conteúdo para hoje.",
+      "ready": "Seu card do dia, direto na tela inicial."
+    }
   }
 }

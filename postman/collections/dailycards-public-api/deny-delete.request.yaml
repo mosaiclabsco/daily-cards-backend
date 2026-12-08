@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "deny-delete",
+  "order": 6000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/delete_account",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('anonymous deletion denied',()=>{pm.expect([401,403]).to.include(pm.response.code);pm.expect(pm.response.json().code).to.equal('42501');});"
+    }
+  ]
+}

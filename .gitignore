@@ -29,3 +29,5 @@ generated/
 # Supabase local
 supabase/.branches/
 supabase/.temp/
+
+postman/environments/*.local.environment.yaml

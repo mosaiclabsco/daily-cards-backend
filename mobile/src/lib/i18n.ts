@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import ptBR from '@/locales/pt-BR.json';
@@ -9,6 +9,7 @@ export const resources = {
   'pt-BR': { translation: ptBR },
 } as const;
 
+const i18n = createInstance();
 const supported = Object.keys(resources);
 const device = getLocales()[0]?.languageTag ?? 'pt-BR';
 

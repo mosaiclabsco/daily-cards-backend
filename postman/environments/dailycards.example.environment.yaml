@@ -1,0 +1,13 @@
+{
+  "name": "Daily Cards anonymous API checks example",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://PROJECT_REF.supabase.co"
+    },
+    {
+      "key": "publishableKey",
+      "value": ""
+    }
+  ]
+}

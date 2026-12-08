@@ -1,0 +1,21 @@
+{
+  "$kind": "http-request",
+  "name": "profiles",
+  "order": 3000,
+  "method": "GET",
+  "url": "{{baseUrl}}/rest/v1/profiles?select=id",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards"
+  },
+  "queryParams": {
+    "select": "id"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('anonymous sees no profiles',()=>{pm.response.to.have.status(200);pm.expect(pm.response.json()).to.deep.equal([]);});"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { readFile, readdir } from "node:fs/promises";
 
 // Banco de teste em memória com o mínimo do Supabase (auth.users, auth.uid, papéis) + migrações reais.
-export async function createDb() {
+export async function createDb(through?: string) {
   const db = new PGlite();
   await db.exec(`
     create schema auth;
@@ -15,7 +15,7 @@ export async function createDb() {
   `);
   const dir = new URL("../migrations/", import.meta.url);
   for (const file of (await readdir(dir)).filter((f) => f.endsWith(".sql")).sort()) {
-    await db.exec(await readFile(new URL(file, dir), "utf8"));
+    if (!through || file <= through) await db.exec(await readFile(new URL(file, dir), "utf8"));
   }
   return db;
 }
@@ -46,6 +46,7 @@ export async function one<T>(db: Db, uid: string | null, sql: string, params: un
 
 export async function createUser(db: Db, id: string, opts: { admin?: boolean; premium?: boolean } = {}) {
   await db.query("insert into auth.users (id, email) values ($1, $2)", [id, `${id.slice(-4)}@t.dev`]);
+  await as(db, id, "select dailycards.save_profile(null, null, null, null)");
   if (opts.admin) await db.query("insert into dailycards.admins (user_id) values ($1)", [id]);
   if (opts.premium)
     await db.query(
@@ -79,9 +80,9 @@ export async function seedCard(
 
 export async function seedArea(db: Db, slug: string, layer: "full" | "career" = "career") {
   const { rows } = await db.query<{ id: string }>(
-    "insert into dailycards.areas (slug, group_key, name_key) values ($1, 'tech', $1) returning id",
+    "insert into dailycards.areas (slug, group_key, name_key) values ($1, 'tech', $1) on conflict (slug) do update set slug = excluded.slug returning id",
     [slug],
   );
-  await db.query("insert into dailycards.area_countries values ($1, 'BR', $2)", [rows[0].id, layer]);
+  await db.query("insert into dailycards.area_countries values ($1, 'BR', $2) on conflict (area_id, country) do update set layer = excluded.layer", [rows[0].id, layer]);
   return rows[0].id;
 }

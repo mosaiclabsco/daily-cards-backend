@@ -1,0 +1,6 @@
+simulation: dailycards-account
+routing: path
+mocks:
+  - name: supabase-auth
+    routeKey: supabase
+    path: postman/mocks/supabase-auth/config.yaml

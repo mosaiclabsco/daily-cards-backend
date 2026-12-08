@@ -1,0 +1,21 @@
+{
+  "$kind": "http-request",
+  "name": "catalog",
+  "order": 1000,
+  "method": "GET",
+  "url": "{{baseUrl}}/rest/v1/areas?select=id,slug",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards"
+  },
+  "queryParams": {
+    "select": "id,slug"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('19 public professions', () => { pm.response.to.have.status(200); const rows=pm.response.json(); pm.expect(rows).to.have.lengthOf(19); pm.expect(new Set(rows.map(r=>r.slug)).size).to.equal(19); pm.collectionVariables.set('areaId',rows.find(r=>r.slug==='software').id); });"
+    }
+  ]
+}

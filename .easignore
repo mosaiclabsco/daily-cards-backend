@@ -1,0 +1,46 @@
+node_modules/
+.env
+.env*.local
+.DS_Store
+*.log
+coverage/
+
+# Expo
+.expo/
+dist/
+web-build/
+mobile/android/
+mobile/ios/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.pem
+
+# Next.js
+.next/
+out/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+generated/
+
+# Supabase local
+supabase/.branches/
+supabase/.temp/
+
+postman/environments/*.local.environment.yaml
+
+# Mobile-only Expo build archive
+.git
+/backend/
+/postman/
+/mobile/tests/
+**/AGENTS.md
+**/README.md
+/TASKS.md
+/doing.md
+**/.env*
+**/build/
+**/.gradle/

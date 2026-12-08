@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "deny-report",
+  "order": 9000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/report_card",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{\"p_card\": \"00000000-0000-4000-8000-000000000001\", \"p_category\": \"context\", \"p_text\": \"\", \"p_source\": \"RFC 9110\"}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('anonymous report access denied',()=>{pm.expect([401,403]).to.include(pm.response.code);pm.expect(pm.response.json().code).to.eql('42501');});"
+    }
+  ]
+}

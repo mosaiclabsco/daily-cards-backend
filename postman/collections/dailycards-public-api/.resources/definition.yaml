@@ -1,0 +1,22 @@
+{
+  "$kind": "collection",
+  "name": "Daily Cards public API boundary checks",
+  "description": "Remote anonymous checks only. No account creation, content publication or authenticated writes.",
+  "auth": {
+    "type": "apikey",
+    "credentials": [
+      {
+        "key": "key",
+        "value": "apikey"
+      },
+      {
+        "key": "value",
+        "value": "{{publishableKey}}"
+      },
+      {
+        "key": "in",
+        "value": "header"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$kind": "http-request",
+  "name": "deny-offline-bundle",
+  "order": 10000,
+  "method": "POST",
+  "url": "{{baseUrl}}/rest/v1/rpc/get_offline_bundle",
+  "headers": {
+    "Accept-Profile": "dailycards",
+    "Content-Profile": "dailycards",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "type": "json",
+    "content": "{\"p_area\": \"{{areaId}}\"}"
+  },
+  "scripts": [
+    {
+      "type": "afterResponse",
+      "language": "text/javascript",
+      "code": "pm.test('offline bundle requires an authenticated account',()=>{pm.expect([401,403]).to.include(pm.response.code);pm.expect(pm.response.json().code).to.eql('42501');});"
+    }
+  ]
+}
