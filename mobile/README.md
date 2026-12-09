@@ -16,13 +16,14 @@ Antes de dar uma tarefa por concluída: `pnpm --filter @daily-cards/mobile typec
 
 | Rota | Arquivo | O quê |
 | --- | --- | --- |
-| `/` | `(onboarding)/index.tsx` | Boas-vindas: o que a pessoa ganha, com uma prévia |
+| `/` | `index.tsx` | Entrada: manda para Hoje (logado com profissão) ou para as boas-vindas |
+| `/welcome` | `(onboarding)/welcome.tsx` | Boas-vindas: o que a pessoa ganha, com uma prévia |
 | `/area` | `(onboarding)/area.tsx` | Área (Saúde, Tecnologia…) em grade |
 | `/profession` | `(onboarding)/profession.tsx` | Profissão dentro da área escolhida |
 | `/relationship` | `(onboarding)/relationship.tsx` | Já atuo, Estou estudando ou Tenho curiosidade |
 | `/preview` | `(onboarding)/preview.tsx` | Primeiro conhecimento (`get_sample`) antes da conta |
 | `/waitlist` | `(onboarding)/waitlist.tsx` | "Minha profissão não está aqui" (`join_waitlist`) |
-| `/sign-up`, `/sign-in`, `/forgot` | `(auth)/` | E-mail e senha, Google, Apple (só iOS) |
+| `/sign-in`, `/forgot` | `(auth)/` | Um formulário para entrar e criar conta (e-mail e senha), Google, Apple (só iOS) |
 | `/auth/callback`, `/auth/reset` | `auth/` | Retorno do OAuth, confirmação de e-mail e nova senha |
 | `/today`, `/explore`, `/saved`, `/profile` | `(app)/(tabs)/` | Hoje; Explorar (o que já saiu, por tipo: termos em ordem alfabética com busca, perguntas com acertou/errou); Salvos; Perfil (profissões, plano, conta) |
 | `/card/[id]`, `/report/[cardId]` | `(app)/` | Card aberto e sugestão de correção |

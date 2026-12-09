@@ -50,12 +50,12 @@ def shoot(p, name, path, *, day='2026-11-23T10:00:00', logged=False, onboarding=
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     with sync_playwright() as p:
-        shoot(p, '01-boas-vindas', '/')
+        shoot(p, '01-boas-vindas', '/welcome')
         shoot(p, '02-area', '/area')
         shoot(p, '03-profissao', '/profession?group=health')
         shoot(p, '04-relacao', '/relationship', onboarding=True)
         shoot(p, '05-previa', '/preview', onboarding=True)
-        shoot(p, '06-criar-conta', '/sign-up')
+        shoot(p, '06-entrar', '/sign-in')
         shoot(p, '07-hoje-termo', '/today', logged=True)
         shoot(p, '08-hoje-pergunta', '/today', logged=True, day='2026-11-25T10:00:00',
               actions=[lambda pg: pg.get_by_text('429 Too Many Requests').click()])

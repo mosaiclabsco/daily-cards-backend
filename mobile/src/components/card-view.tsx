@@ -144,7 +144,7 @@ function QuestionBlock({ card }: { card: Card }) {
               <AppText variant="caption" muted>
                 {t('card.lockedBody')}
               </AppText>
-              <Button title={t('card.seePremium')} variant="secondary" onPress={() => router.push('/premium')} />
+              <Button title={t('card.seePremium')} variant="premium" onPress={() => router.push('/premium')} />
             </View>
           ) : card.body ? (
             <AppText style={{ color: theme.textSecondary }}>{card.body}</AppText>

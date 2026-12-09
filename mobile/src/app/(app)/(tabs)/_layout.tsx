@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/constants/theme';
 
+// Sem isso, ao entrar o expo-router abre a primeira rota na ordem dele, não a primeira aba.
+export const unstable_settings = { anchor: 'today' };
+
 export default function TabsLayout() {
   const theme = useTheme();
   const { t } = useTranslation();

@@ -21,6 +21,8 @@ export const Colors = {
     danger: '#C23B3B',
     dangerSoft: '#FBECEC',
     star: '#D9A21B',
+    premium: '#F2B92B',
+    onPremium: '#16181B',
     types: {
       term: '#2F4FD8',
       tip: '#108A68',
@@ -45,6 +47,8 @@ export const Colors = {
     danger: '#F07C7C',
     dangerSoft: '#3A2022',
     star: '#F2C14E',
+    premium: '#F2C14E',
+    onPremium: '#121316',
     types: {
       term: '#7F95FF',
       tip: '#4CC59B',

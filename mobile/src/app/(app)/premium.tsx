@@ -16,7 +16,7 @@ export default function Premium() {
   const { t } = useTranslation();
   return (
     <Screen edges={['bottom']}>
-      <Icon name="premium" size={32} color={theme.primary} />
+      <Icon name="premium" size={32} color={theme.premium} />
       <AppText variant="title">{t('premium.title')}</AppText>
       <AppText muted>{t('premium.subtitle')}</AppText>
       <View style={styles.list}>

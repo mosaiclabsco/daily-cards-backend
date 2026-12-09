@@ -48,7 +48,7 @@ export default function Preview() {
 
   async function start() {
     if (!session) {
-      router.push('/sign-up');
+      router.push('/sign-in');
       return;
     }
     // Já logado (conta sem profissão): o SessionProvider segue a profissão guardada.
@@ -64,16 +64,11 @@ export default function Preview() {
     <Screen
       edges={['bottom']}
       footer={
-        <>
-          <Button
-            title={session ? t('onboarding.preview.start') : t('onboarding.preview.createAccount')}
-            loading={starting}
-            onPress={() => void start()}
-          />
-          {session ? null : (
-            <Button title={t('onboarding.haveAccount')} variant="ghost" onPress={() => router.push('/sign-in')} />
-          )}
-        </>
+        <Button
+          title={session ? t('onboarding.preview.start') : t('onboarding.preview.createAccount')}
+          loading={starting}
+          onPress={() => void start()}
+        />
       }>
       {area ? (
         <AppText variant="label" muted>

@@ -62,6 +62,7 @@ function RootNavigator() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
       <Stack.Protected guard={!ready}>
         <Stack.Screen name="(onboarding)" />
       </Stack.Protected>

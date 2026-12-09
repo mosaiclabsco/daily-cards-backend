@@ -14,7 +14,7 @@ import {
   type TextProps,
   type ViewStyle,
 } from 'react-native';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from '@/components/icon';
 import { Fonts, MaxContentWidth, Radius, Spacing, useTheme } from '@/constants/theme';
@@ -65,9 +65,22 @@ export function Screen({
   footer?: ReactNode;
 }) {
   const theme = useTheme();
+  // Insets lidos do provider da raiz: o SafeAreaView dentro das abas nativas do Android
+  // pode receber 0 no topo e deixar o conteúdo sob a barra de status.
+  const insets = useSafeAreaInsets();
   const inner = <View style={[styles.content, contentStyle]}>{children}</View>;
   return (
-    <SafeAreaView edges={edges} style={[styles.screen, { backgroundColor: theme.background }]}>
+    <View
+      style={[
+        styles.screen,
+        {
+          backgroundColor: theme.background,
+          paddingTop: edges.includes('top') ? insets.top : 0,
+          paddingBottom: edges.includes('bottom') ? insets.bottom : 0,
+          paddingLeft: edges.includes('left') ? insets.left : 0,
+          paddingRight: edges.includes('right') ? insets.right : 0,
+        },
+      ]}>
       {scroll ? (
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.scroll} {...scrollProps}>
           {inner}
@@ -76,11 +89,11 @@ export function Screen({
         inner
       )}
       {footer ? <View style={styles.footer}>{footer}</View> : null}
-    </SafeAreaView>
+    </View>
   );
 }
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'premium' | 'tonal' | 'secondary' | 'ghost' | 'danger';
 
 export function Button({
   title,
@@ -103,9 +116,25 @@ export function Button({
 }) {
   const theme = useTheme();
   const isDisabled = disabled || loading;
-  const background =
-    variant === 'primary' ? theme.primary : variant === 'secondary' ? theme.surface : 'transparent';
-  const color = variant === 'primary' ? theme.onPrimary : variant === 'danger' ? theme.danger : theme.text;
+  // Todo botão que leva à oferta carrega o mesmo ícone, sem depender de quem chama lembrar.
+  const iconName = icon ?? (variant === 'premium' ? 'premium' : undefined);
+  // premium: âmbar, só para levar à oferta; tonal: destaque leve para ações secundárias importantes.
+  const background = {
+    primary: theme.primary,
+    premium: theme.premium,
+    tonal: theme.primarySoft,
+    secondary: theme.surface,
+    ghost: 'transparent',
+    danger: 'transparent',
+  }[variant];
+  const color = {
+    primary: theme.onPrimary,
+    premium: theme.onPremium,
+    tonal: theme.primary,
+    secondary: theme.text,
+    ghost: theme.text,
+    danger: theme.danger,
+  }[variant];
   return (
     <Pressable
       accessibilityRole="button"
@@ -126,7 +155,7 @@ export function Button({
         <ActivityIndicator color={color} />
       ) : (
         <View style={styles.buttonInner}>
-          {icon ? <Icon name={icon} size={20} color={color} /> : null}
+          {iconName ? <Icon name={iconName} size={20} color={color} /> : null}
           <Text style={[styles.buttonText, { color }]}>{title}</Text>
         </View>
       )}
@@ -309,7 +338,8 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
     paddingHorizontal: Spacing.xl,
-    paddingVertical: Spacing.lg,
+    paddingTop: Spacing.xl,
+    paddingBottom: Spacing.lg,
     gap: Spacing.md,
   },
   footer: {

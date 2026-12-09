@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, View } from 'react-native';
@@ -8,6 +8,7 @@ import { AppText, Button, Chip, Loading, Notice, Screen } from '@/components/ui'
 import { Spacing, TabTopInset, useTheme } from '@/constants/theme';
 import { useFavorites } from '@/hooks/use-track';
 import type { CardType } from '@/lib/types';
+import { useSession } from '@/providers/session';
 
 const TYPES: CardType[] = ['term', 'tip', 'question', 'trend'];
 
@@ -15,6 +16,8 @@ const TYPES: CardType[] = ['term', 'tip', 'question', 'trend'];
 export default function Saved() {
   const theme = useTheme();
   const { t } = useTranslation();
+  const router = useRouter();
+  const { premium } = useSession();
   const favorites = useFavorites();
   const [type, setType] = useState<CardType | null>(null);
 
@@ -34,7 +37,7 @@ export default function Saved() {
   return (
     <Screen
       edges={['top']}
-      contentStyle={{ paddingTop: TabTopInset + Spacing.lg }}
+      contentStyle={{ paddingTop: TabTopInset + Spacing.xxl }}
       scrollProps={{
         refreshControl: (
           <RefreshControl
@@ -66,10 +69,19 @@ export default function Saved() {
       ) : (
         list.map((card) => <CardRow key={card.card_id} card={card} />)
       )}
+      {premium ? null : (
+        <View style={styles.free}>
+          <AppText variant="caption" muted>
+            {t('saved.freeLimit')}
+          </AppText>
+          <Button title={t('saved.unlock')} variant="premium" onPress={() => router.push('/premium')} />
+        </View>
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   types: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
+  free: { gap: Spacing.sm, marginTop: Spacing.md },
 });

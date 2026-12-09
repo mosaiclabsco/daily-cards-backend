@@ -3,9 +3,11 @@ import { getCalendars, getLocales } from 'expo-localization';
 import { resources } from '@/lib/i18n';
 
 // Idioma, país e fuso do aparelho, enviados ao perfil com save_profile.
-// O conteúdo só existe em pt-BR no lançamento, então idiomas sem tradução caem em pt-BR.
+// O conteúdo só existe em pt-BR no lançamento, então idiomas sem tradução caem em pt-BR
+// e países sem catálogo (sem linhas em area_countries) caem em BR.
 
 const SUPPORTED = Object.keys(resources);
+const SUPPORTED_COUNTRIES = ['BR'];
 
 export function deviceLocale() {
   const tag = getLocales()[0]?.languageTag ?? 'pt-BR';
@@ -14,7 +16,7 @@ export function deviceLocale() {
 
 export function deviceCountry() {
   const region = getLocales()[0]?.regionCode;
-  return region && /^[A-Z]{2}$/.test(region) ? region : 'BR';
+  return region && SUPPORTED_COUNTRIES.includes(region) ? region : 'BR';
 }
 
 export function deviceTimezone() {

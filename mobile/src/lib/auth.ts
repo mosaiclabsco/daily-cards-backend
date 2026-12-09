@@ -22,7 +22,6 @@ export function resetPasswordUrl() {
 export type AuthErrorCode =
   | 'invalid_credentials'
   | 'email_not_confirmed'
-  | 'user_exists'
   | 'weak_password'
   | 'rate_limited'
   | 'cancelled'
@@ -41,7 +40,10 @@ function toAuthError(error: { code?: string; message?: string }) {
     return new AuthError('invalid_credentials');
   }
   if (code === 'email_not_confirmed') return new AuthError('email_not_confirmed');
-  if (code === 'user_already_exists' || code === 'email_exists') return new AuthError('user_exists');
+  // Corrida entre entrar e criar conta: o e-mail já existe, então a senha não conferiu.
+  if (code === 'user_already_exists' || code === 'email_exists') {
+    return new AuthError('invalid_credentials');
+  }
   if (code === 'weak_password') return new AuthError('weak_password');
   if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit') {
     return new AuthError('rate_limited');
@@ -49,23 +51,27 @@ function toAuthError(error: { code?: string; message?: string }) {
   return new AuthError('unknown');
 }
 
-export async function signInWithEmail(email: string, password: string) {
-  const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-  if (error) throw toAuthError(error);
-}
+/**
+ * Mesmo formulário para entrar e criar conta: tenta entrar e, se e-mail e senha não batem,
+ * tenta criar a conta. Devolve `signed_in` com sessão ou `check_email` quando falta confirmar.
+ */
+export async function continueWithEmail(email: string, password: string) {
+  const address = email.trim();
+  const signIn = await supabase.auth.signInWithPassword({ email: address, password });
+  if (!signIn.error) return 'signed_in' as const;
+  const signInError = toAuthError(signIn.error);
+  if (signInError.code !== 'invalid_credentials') throw signInError;
 
-/** Devolve `true` quando a conta já entrou e `false` quando falta confirmar o e-mail. */
-export async function signUpWithEmail(email: string, password: string) {
   const { data, error } = await supabase.auth.signUp({
-    email: email.trim(),
+    email: address,
     password,
     options: { emailRedirectTo: callbackUrl() },
   });
   if (error) throw toAuthError(error);
-  // Com confirmação de e-mail ativa, o Supabase devolve o usuário sem sessão (e sem
-  // identidades quando o e-mail já existe, para não revelar contas).
-  if (data.user && data.user.identities?.length === 0) throw new AuthError('user_exists');
-  return Boolean(data.session);
+  // Com confirmação de e-mail ativa, o Supabase devolve o usuário sem identidades quando o
+  // e-mail já tem conta: aqui isso quer dizer que a senha digitada não confere.
+  if (data.user && data.user.identities?.length === 0) throw new AuthError('invalid_credentials');
+  return data.session ? ('signed_in' as const) : ('check_email' as const);
 }
 
 export async function sendPasswordReset(email: string) {

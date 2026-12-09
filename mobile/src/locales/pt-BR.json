@@ -71,20 +71,18 @@
     }
   },
   "auth": {
-    "signUpTitle": "Crie sua conta",
-    "signUpSubtitle": "Para receber um conhecimento novo todo dia e guardar o que aprendeu.",
-    "signInTitle": "Bem-vindo de volta",
+    "title": "Entre ou crie sua conta",
+    "subtitle": "Para receber um conhecimento novo todo dia e guardar o que aprendeu. Se o e-mail ainda não tiver conta, ela é criada na hora.",
     "email": "E-mail",
     "password": "Senha",
     "passwordHint": "Pelo menos 8 caracteres",
     "newPassword": "Nova senha",
-    "signUp": "Criar conta",
+    "continue": "Continuar",
     "signIn": "Entrar",
     "google": "Continuar com Google",
     "apple": "Continuar com Apple",
     "forgot": "Esqueci minha senha",
-    "toSignIn": "Já tenho conta",
-    "toSignUp": "Criar uma conta",
+    "backToForm": "Voltar",
     "checkEmailTitle": "Confirme seu e-mail",
     "checkEmail": "Enviamos um link para {{email}}. Abra o link neste celular para entrar.",
     "forgotTitle": "Recuperar senha",
@@ -97,7 +95,6 @@
     "errors": {
       "invalid_credentials": "E-mail ou senha incorretos.",
       "email_not_confirmed": "Confirme seu e-mail antes de entrar.",
-      "user_exists": "Já existe uma conta com esse e-mail.",
       "weak_password": "Escolha uma senha mais forte.",
       "rate_limited": "Muitas tentativas. Espere alguns minutos.",
       "cancelled": "Login cancelado.",
@@ -214,7 +211,7 @@
   },
   "area": {
     "software": "Desenvolvimento de software",
-    "artificial_intelligence": "Inteligência Artificial",
+    "applied_ai": "Inteligência Artificial",
     "infrastructure": "Infraestrutura e redes",
     "cloud_devops": "Cloud e DevOps",
     "cybersecurity": "Cibersegurança",
@@ -261,6 +258,8 @@
   },
   "saved": {
     "all": "Todos",
-    "empty": "Toque em Salvar em qualquer conteúdo para guardar aqui."
+    "empty": "Toque em Salvar em qualquer conteúdo para guardar aqui.",
+    "freeLimit": "No grátis, ficam aqui os itens salvos nos últimos 3 dias. Os mais antigos continuam guardados e voltam com o premium.",
+    "unlock": "Ver todos com o premium"
   }
 }

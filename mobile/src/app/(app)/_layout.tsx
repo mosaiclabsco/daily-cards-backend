@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { stackScreenOptions } from '@/constants/navigation';
 import { useTheme } from '@/constants/theme';
 
+// Link direto para um card ou para o premium abre com as abas por baixo, para o voltar funcionar.
+export const unstable_settings = { anchor: '(tabs)' };
+
 export default function AppLayout() {
   const theme = useTheme();
   const { t } = useTranslation();

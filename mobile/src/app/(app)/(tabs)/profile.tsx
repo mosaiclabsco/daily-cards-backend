@@ -76,7 +76,7 @@ export default function Profile() {
 
   return (
     <Screen edges={['top']}
-      contentStyle={{ paddingTop: TabTopInset + Spacing.lg }}>
+      contentStyle={{ paddingTop: TabTopInset + Spacing.xxl }}>
       <AppText variant="title">{t('tabs.profile')}</AppText>
 
       <Section title={t('settings.professions')}>
@@ -88,13 +88,13 @@ export default function Profile() {
             onPress={followed.length > 1 ? () => confirmUnfollow(f.area_id) : undefined}
           />
         ))}
-        <Button title={t('settings.addProfession')} icon="add" variant="secondary" onPress={() => router.push('/add-area')} />
+        <Button title={t('settings.addProfession')} icon="add" variant="tonal" onPress={() => router.push('/add-area')} />
       </Section>
 
       <Section title={t('settings.plan')}>
         <OptionRow title={planLabel} icon={premium ? 'premium' : undefined} />
         {premium ? null : (
-          <Button title={t('settings.seePremium')} icon="premium" variant="secondary" onPress={() => router.push('/premium')} />
+          <Button title={t('settings.seePremium')} variant="premium" onPress={() => router.push('/premium')} />
         )}
       </Section>
 

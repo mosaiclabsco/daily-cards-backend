@@ -68,7 +68,7 @@ export default function Explore() {
   return (
     <Screen
       edges={['top']}
-      contentStyle={{ paddingTop: TabTopInset + Spacing.lg }}
+      contentStyle={{ paddingTop: TabTopInset + Spacing.xxl }}
       scrollProps={{
         refreshControl: (
           <RefreshControl
@@ -140,7 +140,7 @@ export default function Explore() {
           <AppText variant="caption" muted>
             {t('explore.freeLimit')}
           </AppText>
-          <Button title={t('explore.unlock')} variant="secondary" onPress={() => router.push('/premium')} />
+          <Button title={t('explore.unlock')} variant="premium" onPress={() => router.push('/premium')} />
         </View>
       )}
     </Screen>

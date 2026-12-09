@@ -24,7 +24,7 @@ export default function Today() {
   return (
     <Screen
       edges={['top']}
-      contentStyle={{ paddingTop: TabTopInset + Spacing.lg }}
+      contentStyle={{ paddingTop: TabTopInset + Spacing.xxl }}
       scrollProps={{
         refreshControl: (
           <RefreshControl
